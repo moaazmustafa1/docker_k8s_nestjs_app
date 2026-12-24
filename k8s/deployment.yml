@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: myapp-container
-        image: nlkknhkln
+        image: moaazmustafa/docker_k8s_nestjs_app:v1
         ports:
         - containerPort: 3000
         envFrom:
