@@ -1,0 +1,21 @@
+# instructions
+# nodejs
+FROM node:24-alpine
+
+# folder
+WORKDIR /app
+
+# package.json package-lock.json
+COPY package*.json ./
+
+# Install packages
+RUN npm install
+
+# copy project 
+# Local Machine (current folder) >> Docker Container (/app)
+COPY . .
+
+# run app
+CMD [ "npm", "run", "start:dev" ]
+
+

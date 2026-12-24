@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: myapp
+data:
+  # DB
+  MONGO_URI: mongodb://mongodb:27018/demo
+  # App
+  PORT: " 3000"

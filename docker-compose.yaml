@@ -1,0 +1,29 @@
+services:
+  nest-app:
+    container_name: dev_container
+    image: nest_img:development
+
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+
+    # volumes:
+    #   - .:/app
+    #   - /app/node_modules
+
+    ports:
+      - '5000:3000'
+    env_file:
+      - .env.development
+    depends_on:
+      - mongodb
+
+  mongodb:
+    container_name: dev_mongodb
+    image: mongo:8.3.18-noble
+    ports:
+      - '27018:27017'
+    volumes:
+      - mongo_data:/data/db
+volumes:
+  mongo_data:

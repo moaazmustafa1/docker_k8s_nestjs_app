@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      env: db
+  template:
+    metadata:
+      labels:
+        env: db
+    spec:
+      containers:
+       - name: db-container
+         image: mongo:8.3.18-noble
+         ports:
+          - containerPort: 27017
+         envFrom:
+          - configMapRef:
+              name: myapp
+         volumeMounts:
+           - mountPath: /data/db
+             name: db-volume
+  volumes: 
+    name: db-volume
