@@ -4,6 +4,6 @@ metadata:
   name: myapp
 data:
   # DB
-  MONGO_URI: mongodb://mongodb:27018/demo
+  MONGO_URI: mongodb://db:27018/demo
   # App
   PORT: " 3000"

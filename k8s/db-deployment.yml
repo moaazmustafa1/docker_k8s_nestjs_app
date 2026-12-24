@@ -21,7 +21,8 @@ spec:
           - configMapRef:
               name: myapp
          volumeMounts:
-           - mountPath: /data/db
-             name: db-volume
-  volumes: 
-    name: db-volume
+           - name: db-volume
+             mountPath: /data/db
+      volumes: 
+        - name: db-volume
+          emptyDir: {}

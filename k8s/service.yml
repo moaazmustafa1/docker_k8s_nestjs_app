@@ -4,7 +4,7 @@ metadata:
   name: myapp
 spec:
   selector:
-    env: backend
+    env: myapp
   ports:
   - port: 5000
     targetPort: 3000
